@@ -29,14 +29,15 @@ const item = { chave: 'k', ger: '158467', ata: '1/2026', ataChave: '158467|1/202
   // Página: pendente é contado (não vira zero), soma que não fecha é marcada, Jaguarão entra na Reitoria.
   const por = (reg, it = item) => Object.fromEntries(montarCampi([it], reg, 'x').map((c) => [c.sigla, c]));
   assert.strictEqual(por({}).bage.pendentes, 1);
-  assert.strictEqual(por({ k: r }).pelotas, undefined); // tem site próprio
+  assert.strictEqual(por({ k: r }).pelotas.itens[0].qtdRegistrada, 4);
   assert.strictEqual(por({ k: r }).bage.itens[0].qtdRegistrada, 3);
   assert.strictEqual(por({ k: r }).bage.itens[0].conferir, undefined);
   assert.strictEqual(por({ k: r }).sapucaia.itens.length, 0);
   const tres = por({ k: { unidades: { 158467: 700, 151879: 30, 151895: 150, 158759: 5, 158126: 10 }, total: 12 } }).todos.itens;
   assert.strictEqual(tres.length, 1); // um item, uma linha
-  assert.deepStrictEqual(tres[0].cotas, [['visconde', 150], ['reitoria', 15], ['bage', 30]]);
-  assert.strictEqual(tres[0].qtdRegistrada, 195); // a soma da linha é a das cotas mostradas (sem o Câmpus Pelotas)
+  assert.deepStrictEqual(tres[0].cotas, [['pelotas', 700], ['visconde', 150], ['reitoria', 15], ['bage', 30]]);
+  assert.strictEqual(tres[0].qtdRegistrada, 895); // a soma da linha é a das cotas mostradas
+  assert.deepStrictEqual(por({ k: { unidades: { 158467: 9 }, total: 12 } }).todos.itens[0].cotas, [['pelotas', 9]]); // só Pelotas tem: aparece
   assert.strictEqual(por({ k: r }).bage.itens[0].cotas, undefined);
   assert.strictEqual(por({ k: r }, { ...item, qtdTotal: 99 }).bage.itens[0].conferir, true);
   assert.strictEqual(por({ k: r }, { ...item, qtdTotal: 99 }).lajeado.duvidaFora, 1); // sem quantidade, mas a soma não fecha: avisa

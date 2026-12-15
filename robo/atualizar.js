@@ -10,8 +10,8 @@ const fs = require('fs');
 const path = require('path');
 
 const GERENCIADORAS = { '158467': 'Pelotas', '158126': 'Reitoria', '158339': 'Sapucaia do Sul', '151964': 'Venâncio Aires' };
-// O Câmpus Pelotas (158467) fica de fora de propósito: ele tem site próprio.
 const CAMPI = [
+  { sigla: 'pelotas', nome: 'Câmpus Pelotas', uasg: ['158467'] },
   { sigla: 'visconde', nome: 'Visconde da Graça (CaVG)', uasg: ['151895'] },
   { sigla: 'reitoria', nome: 'Reitoria (inclui Jaguarão e Novo Hamburgo)', uasg: ['158126', '158759', '157235'] },
   { sigla: 'sapucaia', nome: 'Sapucaia do Sul', uasg: ['158339'] },
@@ -27,7 +27,7 @@ const CAMPI = [
 ];
 // Pesquisa em todos de uma vez: cada item aparece uma vez só, com a cota de cada câmpus em `cotas`.
 const TODOS = { sigla: 'todos', nome: 'Todos os câmpus', uasg: CAMPI.flatMap((c) => c.uasg) };
-const UASGS = new Set([...CAMPI.flatMap((c) => c.uasg), ...Object.keys(GERENCIADORAS)]);
+const UASGS = new Set(TODOS.uasg);
 const DIAS_VENCIDA_OK = 90;       // mostra vencidas há até 90 dias, como o site de Pelotas
 const DIAS_RECONFERIR = 7;        // registrada pode mudar (remanejamento): reconfere depois disso
 const DIAS_VELHO = 14;           // não reconferido há mais que isto: a página avisa

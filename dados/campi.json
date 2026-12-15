@@ -2,7 +2,12 @@
  {
   "sigla": "todos",
   "nome": "Todos os câmpus",
-  "itens": 1258
+  "itens": 1357
+ },
+ {
+  "sigla": "pelotas",
+  "nome": "Câmpus Pelotas",
+  "itens": 903
  },
  {
   "sigla": "visconde",
