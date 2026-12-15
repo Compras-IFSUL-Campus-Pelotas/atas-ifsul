@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Consulta de Atas de Registro de Preços — IFSul</title>
+<link rel="icon" href="logo.png">
+<style>
+  :root{--verde:#0e561f;--verde-escuro:#00420c;--verde-vivo:#2e8b3d;--verde-claro:#e6f2e9;--vermelho:#b80000;
+    --fundo:#edeff1;--texto:#1f2937;--linha:#d7dbdf;--cinza:#5b6672;--salmao:#fdeceb;--vencida:#fbdedb;--ambar:#fde8cf;--ambar-txt:#7a4200}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--fundo);color:var(--texto);font:15px/1.5 "Open Sans",Arial,Helvetica,sans-serif}
+  [hidden]{display:none!important}
+  a{color:var(--verde)}
+  button,input,select,textarea{font:inherit}
+  button{cursor:pointer}
+  :focus-visible{outline:3px solid var(--verde-vivo);outline-offset:2px}
+
+  header{background:linear-gradient(90deg,var(--verde) 0%,var(--verde-escuro) 100%);color:#fff;border-bottom:4px solid var(--verde-vivo)}
+  .header-in{max-width:1320px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:16px}
+  .header-in img{width:54px;height:54px;object-fit:contain;background:#fff;border-radius:4px;padding:3px}
+  h1{margin:0;font-size:19px}
+  header p{margin:2px 0 0;font-size:12.5px;opacity:.9}
+  main{max-width:1320px;margin:0 auto;padding:22px 20px 60px}
+  h2{margin:0 0 14px;padding-bottom:11px;border-bottom:2px solid var(--verde-vivo);color:var(--verde);font-size:17px}
+  .card{background:#fff;border:1px solid var(--linha);border-radius:5px;padding:18px;margin-bottom:22px}
+  .campus{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+  .campus select{width:auto;max-width:100%;font-weight:700}
+
+  .aviso{background:var(--ambar);border-left:4px solid #c77700;color:var(--ambar-txt);padding:10px 14px;border-radius:4px;font-size:13.5px;margin-bottom:16px}
+  .aviso p{margin:0 0 6px} .aviso ul{margin:0;padding-left:18px} .aviso a{color:inherit;font-weight:700}
+  .entenda{background:#fff;border:2px solid var(--verde);border-radius:6px;margin-bottom:18px;overflow:hidden}
+  .entenda summary{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 18px;cursor:pointer;background:var(--verde);color:#fff;font-size:19px;font-weight:700;line-height:1.25;list-style:none}
+  .entenda summary small{display:block;font-size:13.5px;font-weight:400;margin-top:3px}
+  .entenda summary::-webkit-details-marker{display:none}
+  .entenda summary::after{content:"+" / "";flex:none;width:40px;height:40px;border-radius:50%;background:#fff;color:var(--verde);font-size:30px;line-height:38px;text-align:center}
+  .entenda[open] summary::after{content:"−" / ""}
+  .entenda summary:hover{background:var(--verde-vivo)}
+  .entenda div{padding:6px 18px 16px;max-width:80ch} .entenda h3{margin:12px 0 2px;font-size:14.5px} .entenda p{margin:0;font-size:14px}
+  .cotas{display:block;margin-top:4px;white-space:normal;min-width:190px;font-size:12px;line-height:1.5;color:var(--cinza)}
+  .escolha .todos a{background:var(--verde);color:#fff} .escolha .todos a:hover{background:var(--verde-vivo)} .escolha .todos small{color:#fff}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:10px}
+  .stat{background:#fff;border:1px solid var(--linha);border-top:4px solid var(--verde);border-radius:5px;padding:14px 18px;text-align:left;color:var(--texto)}
+  .stat:hover{background:var(--verde-claro)}
+  .stat b{display:block;font-size:28px;line-height:1.15;color:var(--verde)}
+  .stat.alerta{border-top-color:var(--vermelho)} .stat.alerta b{color:var(--vermelho)}
+  .stat span{display:block;font-size:13.5px;font-weight:600} .stat small{color:var(--cinza);font-size:12px}
+  .nota{font-size:12.5px;color:var(--cinza);margin:0 0 22px}
+
+  .grid{display:grid;gap:12px;align-items:end;grid-template-columns:210px 1fr 240px auto}
+  .grid.tres{grid-template-columns:repeat(3,1fr);margin-top:12px}
+  label{display:block;font-size:12.5px;font-weight:600;color:var(--cinza);margin-bottom:5px}
+  input,select,textarea{width:100%;font-size:16px;color:var(--texto);padding:9px 10px;border:1px solid #8b949e;border-radius:4px;background:#fff}
+  textarea{min-height:120px;resize:vertical}
+  .btn{background:var(--verde);color:#fff;border:1px solid var(--verde-escuro);border-radius:4px;padding:10px 20px;font-weight:700}
+  .btn:hover{background:var(--verde-vivo)}
+  .btn.sec{background:#fff;color:var(--verde);border-color:#8b949e;font-size:13px;padding:8px 12px}
+  .btn.sec:hover{background:var(--verde-claro)}
+  .link{background:none;border:0;color:var(--verde);font-size:13px;font-weight:600;text-decoration:underline;padding:5px 0;text-align:left}
+  .acoes{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  details.filtros{margin-top:14px} details.filtros summary{cursor:pointer;color:var(--verde);font-weight:600;font-size:13.5px}
+  .barra{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-bottom:12px}
+  .barra p{margin:0;color:var(--cinza)} .barra strong{color:var(--verde)}
+
+  .tabela{overflow-x:auto;border:1px solid var(--linha);border-radius:4px;container-type:inline-size}
+  table{border-collapse:collapse;width:100%;min-width:960px;font-size:12.5px}
+  thead th{background:var(--verde);color:#fff;text-align:left;padding:7px 8px;white-space:nowrap}
+  td{padding:7px 8px;border-top:1px solid var(--linha);vertical-align:top}
+  tbody tr:hover td{background:var(--verde-claro)}
+  tr.perto td{background:var(--salmao)} tr.venc td{background:var(--vencida)}
+  .num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums} .nw{white-space:nowrap}
+  .desc{min-width:260px;max-width:430px;overflow-wrap:anywhere} .cod{color:var(--cinza);font-size:12px}
+  .tag{display:inline-block;padding:2px 8px;border-radius:11px;font-size:11px;font-weight:700;white-space:nowrap;background:var(--verde-claro);color:var(--verde)}
+  .perto .tag{background:var(--ambar);color:var(--ambar-txt)} .venc .tag{background:#f7cdc9;color:#990000}
+  .melhor{font-weight:700;background:var(--verde-claro)}
+  .estado{padding:36px 16px;text-align:center;color:var(--cinza)} .estado h3{margin:0 0 6px;color:var(--texto);font-size:16px}
+  .mais{display:block;margin:14px auto 0}
+  .grupo{margin:18px 0 8px;font-size:14px;color:var(--verde)}
+  .escolha{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;padding:0;margin:0;list-style:none}
+  .escolha a{display:block;background:#fff;border:1px solid var(--linha);border-left:4px solid var(--verde);border-radius:5px;padding:14px;font-weight:700;text-decoration:none}
+  .escolha a:hover{background:var(--verde-claro)} .escolha small{display:block;font-weight:400;color:var(--cinza)}
+
+  dialog{border:0;border-radius:6px;padding:0;width:min(960px,calc(100vw - 24px));max-height:calc(100dvh - 24px);box-shadow:0 12px 40px rgba(0,0,0,.3)}
+  dialog:modal{overscroll-behavior:contain}
+  dialog::backdrop{background:rgba(15,25,18,.55);overflow:hidden;overscroll-behavior:contain}
+  .topo{background:var(--verde);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:start;gap:14px}
+  .topo p{margin:3px 0 0;font-size:12.5px}
+  .topo button{background:none;border:1px solid #fff;color:#fff;border-radius:4px;padding:6px 12px;font-weight:700}
+  .corpo{padding:16px 18px} .corpo table{min-width:0}
+
+  @media (max-width:980px){.grid{grid-template-columns:1fr 1fr}}
+  @media (max-width:680px){
+    main{padding:16px 12px 50px} .card{padding:14px} h1{font-size:16px}
+    .grid,.grid.tres,.stats{grid-template-columns:1fr} .stats{gap:8px}
+    .stat{padding:10px 14px} .grid .btn{width:100%}
+  }
+  /* No celular, cada linha vira um cartão com o nome do campo na frente. */
+  @container (max-width:640px){
+    table{min-width:0;display:block;font-size:14px} tbody,tr,td{display:block} thead{display:none}
+    tr{border-bottom:6px solid var(--fundo);padding:8px 4px} tr.perto{background:var(--salmao)} tr.venc{background:var(--vencida)}
+    td,.num{border:0;padding:3px 8px;text-align:left;white-space:normal} .desc{min-width:0;max-width:none}
+    td[data-r]::before{content:attr(data-r) ": ";color:var(--cinza);font-weight:600}
+    .link{padding:10px 0}
+  }
+</style>
+</head>
+<body>
+<header><div class="header-in">
+  <img src="logo.png" alt="">
+  <div><h1 id="titulo">Consulta de Atas de Registro de Preços · IFSul</h1>
+  <p>Instituto Federal Sul-rio-grandense</p></div>
+</div></header>
+
+<main>
+  <div class="aviso">
+    <p><strong>Consulte sempre os sites oficiais antes de qualquer decisão.</strong> Esta página é uma iniciativa para facilitar a consulta e não substitui os sistemas oficiais. Os dados vêm de bases públicas e podem ter atraso ou erro.</p>
+    <ul>
+      <li><strong>A quantidade mostrada não é o saldo.</strong> É a quantidade registrada: o que já foi empenhado não está descontado. Confirme o saldo no <a href="https://contratos.comprasnet.gov.br" target="_blank" rel="noopener">Contratos.gov.br</a>.</li>
+      <li><strong>Aqui aparecem só as atas feitas pelo IFSul</strong> (Reitoria, Câmpus Pelotas, Sapucaia do Sul e Venâncio Aires). Se o seu câmpus participa de ata de outro órgão, ela não está nesta lista. Procure no <a href="https://pncp.gov.br/app/atas" target="_blank" rel="noopener">PNCP</a>.</li>
+    </ul>
+  </div>
+  <details class="entenda">
+    <summary><span>Entenda os dados desta página<small>Clique para ver o que a quantidade significa e o que pode faltar</small></span></summary>
+    <div>
+      <h3>Quantidade registrada não é saldo</h3>
+      <p>A quantidade registrada é a cota que o câmpus tem na ata. O saldo é o que sobra depois dos empenhos. Exemplo: se o câmpus tem 2.000 registrados e já empenhou 800, o saldo é 1.200, mas esta página mostra 2.000.</p>
+      <h3>Por que meu câmpus aparece em ata de outro</h3>
+      <p>A <strong>gerenciadora</strong> é a unidade que fez a licitação e cuida da ata. As <strong>participantes</strong> são as unidades que têm cota nela. Um câmpus pode não gerenciar nenhuma ata e ter cota em várias.</p>
+      <h3>Por que uma ata pode não estar aqui</h3>
+      <p>Ela pode ser de outro órgão, ter sido cancelada, ter vencido há mais de 90 dias ou ainda não ter vindo completa da base do governo. Não encontrar o item aqui não significa que ele não exista.</p>
+      <h3>Atas renovadas e vencidas</h3>
+      <p>Uma ata vale 1 ano e pode ser prorrogada por mais 1. O prazo é conferido no PNCP quando a ata tem link para lá. As vencidas há até 90 dias ficam ocultas e servem só para consulta. Use o botão “Mostrar vencidos recentes”.</p>
+      <h3>O que significa “a soma da ata não fecha”</h3>
+      <p>A soma das cotas informadas pelo governo não bate com o total do item. Pode faltar a cota de alguma unidade. Também acontece em atas renovadas, em que a cota mostrada pode ser a de antes da renovação. Confira na própria ata.</p>
+      <h3>Comparar preços</h3>
+      <p>Itens com o mesmo código podem ter marca, unidade de medida e descrição diferentes. Leia a descrição completa na ata antes de comparar.</p>
+      <h3>Câmpus Pelotas, Jaguarão e Novo Hamburgo</h3>
+      <p>O Câmpus Pelotas tem página própria e não aparece nesta lista. As cotas de Jaguarão e Novo Hamburgo estão somadas às da Reitoria. Em “Todos os câmpus”, a quantidade é a soma das cotas listadas, sem a do Câmpus Pelotas.</p>
+      <h3>Antes de empenhar</h3>
+      <p>Confirme no Contratos.gov.br o saldo, o prazo e a situação da ata.</p>
+    </div>
+  </details>
+
+  <section id="vEscolha" hidden>
+    <div class="card"><h2>Escolha o câmpus ou pesquise em todos</h2><ul class="escolha" id="listaCampi"></ul></div>
+  </section>
+  <div id="vErro" class="card estado" role="alert" hidden></div>
+  <p id="vCarregando" class="estado">Carregando…</p>
+
+  <div id="vConsulta" hidden>
+    <div class="campus"><label for="campus" style="margin:0">Câmpus</label><select id="campus"></select></div>
+    <div class="stats">
+      <button class="stat alerta" id="cVence" type="button"><b id="nVence">—</b><span>itens vencendo em 30 dias</span><small>Clique para filtrar</small></button>
+      <button class="stat" id="cTodos" type="button"><b id="nItens">—</b><span>itens vigentes</span><small>Clique para ver todos</small></button>
+      <div class="stat"><b id="nAtas">—</b><span>atas vigentes</span><small>com item nesta lista</small></div>
+    </div>
+    <p class="nota" id="base"></p>
+
+    <section class="card">
+      <h2>Buscar itens</h2>
+      <form id="fBusca">
+        <div class="grid">
+          <div><label for="modo">Buscar por</label><select id="modo"><option value="termo">Item ou fornecedor</option><option value="catmat">Código CATMAT/CATSER</option><option value="ata">Número da ata</option></select></div>
+          <div><label for="termo">O que você procura</label><input id="termo" type="search" placeholder="Ex.: papel A4, cadeira, notebook" autocomplete="off"></div>
+          <div><label for="ordem">Ordenar por</label><select id="ordem"><option value="venc">Vencimento mais próximo</option><option value="qtd">Maior quantidade registrada</option><option value="preco">Menor preço</option><option value="desc">Descrição A-Z</option></select></div>
+          <button class="btn">Buscar</button>
+        </div>
+        <details class="filtros" id="filtros"><summary>Mais filtros</summary>
+          <div class="grid tres">
+            <div><label for="fVenc">Vencimento</label><select id="fVenc"><option value="">Todos</option><option value="30">Vence em até 30 dias</option><option value="60">Vence em até 60 dias</option><option value="90">Vence em até 90 dias</option></select></div>
+            <div><label for="fPdm">Tipo de produto (PDM)</label><select id="fPdm"></select></div>
+            <div><label for="fForn">Fornecedor</label><select id="fForn"></select></div>
+          </div>
+          <p><button class="btn sec" type="button" id="limpar">Limpar filtros</button></p>
+        </details>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2 id="tRes">Resultados</h2>
+      <div class="barra"><p id="contador" aria-live="polite"></p>
+        <div class="acoes"><button class="btn sec" type="button" id="bVenc" aria-pressed="false">Mostrar vencidos recentes</button>
+        <button class="btn sec" type="button" id="bCsv">Baixar planilha (CSV)</button></div></div>
+      <div id="res"></div>
+    </section>
+
+    <section class="card">
+      <h2>Busca em lote</h2>
+      <label for="lote">Cole uma lista, um item por linha. Pode ser o código ou a descrição.</label>
+      <textarea id="lote" placeholder="papel A4&#10;cadeira giratória&#10;464102"></textarea>
+      <p class="acoes"><button class="btn" type="button" id="bLote">Analisar</button></p>
+      <div id="resLote" aria-live="polite"></div>
+    </section>
+  </div>
+</main>
+
+<dialog id="cmp" aria-labelledby="cmpT" closedby="any">
+  <div class="topo"><div><h1 id="cmpT" style="font-size:16px">Comparar entre atas</h1><p id="cmpSub"></p></div>
+    <form method="dialog"><button autofocus>Fechar</button></form></div>
+  <div class="corpo" id="cmpCorpo"></div>
+</dialog>
+
+<script>
+'use strict';
+const $ = (id) => document.getElementById(id);
+const LOTE_TELA = 100;
+let ITENS = [], achados = [], limite = LOTE_TELA, comVencidos = false, campusAtual = null, NOMES = {};
+
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
+const norm = (s) => String(s ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+const num = (n) => new Intl.NumberFormat('pt-BR').format(n);
+const moeda = (n) => n ? new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 4 }).format(n) : '—';
+const data = (s) => s ? s.slice(0, 10).split('-').reverse().join('/') : '—';
+const cotas = (i) => i.cotas ? i.cotas.map(([s, q]) => `${NOMES[s] || s}: ${num(q)}`) : [];
+const duvida = (i) => [i.conferir && 'a soma da ata não fecha: conferir', i.velho && `dado de ${data(i.velho)}`].filter(Boolean).join('; ');
+const linkOk = (u) => /^https:\/\/pncp\.gov\.br\//.test(u || '') ? u : 'https://pncp.gov.br/app/atas';
+const classe = (d) => d < 0 ? 'venc' : d <= 45 ? 'perto' : '';
+const situacao = (d) => d < 0 ? 'Vencida' : d === 0 ? 'Vence hoje' : d <= 45 ? `Vence em ${d} dia${d > 1 ? 's' : ''}` : 'Vigente';
+
+// Aceita 1 letra de diferença em palavras longas ("parafuzo" acha "parafuso").
+function quase(a, b) {
+  if (Math.abs(a.length - b.length) > 1) return false;
+  let i = 0, j = 0, dif = 0;
+  while (i < a.length && j < b.length) {
+    if (a[i] === b[j]) { i++; j++; continue; }
+    if (++dif > 1) return false;
+    if (a.length > b.length) i++; else if (b.length > a.length) j++; else { i++; j++; }
+  }
+  return dif + (a.length - i) + (b.length - j) <= 1;
+}
+const casa = (p, it) => it.alvo.includes(p) || (p.length >= 5 && it.palavras.some((t) => quase(p, t)));
+function casaAta(termo, ata) {
+  const m = termo.match(/^(\d+)(?:\/(\d{2}|\d{4}))?$/), [n, ano] = ata.split('/');
+  return m ? +m[1] === +n && (!m[2] || ano.endsWith(m[2])) : ata.includes(termo);
+}
+const ORDENS = {
+  venc: (a, b) => a.dias - b.dias, qtd: (a, b) => b.qtdRegistrada - a.qtdRegistrada,
+  preco: (a, b) => (a.valorUnitario || Infinity) - (b.valorUnitario || Infinity) || 0, desc: (a, b) => a.descricao.localeCompare(b.descricao, 'pt-BR'),
+};
+
+function buscar() {
+  const modo = $('modo').value, t = norm($('termo').value), ps = t.split(/\s+/).filter(Boolean);
+  const venc = $('fVenc').value, pdm = $('fPdm').value, forn = $('fForn').value;
+  achados = ITENS.filter((it) => {
+    if (t && modo === 'catmat' && it.codItem !== t) return false;
+    if (t && modo === 'ata' && !casaAta(t, it.ata)) return false;
+    if (t && modo === 'termo' && !ps.every((p) => casa(p, it))) return false;
+    if (venc && !(it.dias >= 0 && it.dias <= +venc)) return false;
+    return (!pdm || it.pdm === pdm) && (!forn || it.fornecedor === forn);
+  }).sort(ORDENS[$('ordem').value]);
+  limite = LOTE_TELA;
+  mostrar();
+}
+const visiveis = () => comVencidos ? achados : achados.filter((i) => i.dias >= 0);
+
+function linha(it) {
+  const iguais = ITENS.filter((i) => i.codItem && i.codItem === it.codItem).length;
+  return `<tr class="${classe(it.dias)}">
+    <td class="desc"><strong>${esc(it.descricao)}</strong><div class="cod">Item ${esc(+it.numeroItem || it.numeroItem)} · código ${esc(it.codItem)}</div></td>
+    <td class="num" data-r="Qtd. registrada"><strong>${num(it.qtdRegistrada)}</strong>${it.cotas ? `<span class="cotas">${cotas(it).map(esc).join('<br>')}</span>` : ''}${duvida(it) ? `<div class="cod">${duvida(it)}</div>` : ''}</td>
+    <td class="num" data-r="Valor unitário">${moeda(it.valorUnitario)}</td>
+    <td class="nw" data-r="Vigência">${data(it.vigenciaFim)} <span class="tag">${situacao(it.dias)}</span></td>
+    <td class="nw" data-r="Ata">${esc(it.ata)}<div class="cod">Pregão ${esc(it.compra)}<br>Gerenciada por ${esc(it.gerenciadora)}</div></td>
+    <td data-r="Fornecedor">${esc(it.fornecedor)}<div class="cod">${esc(it.cnpj)}</div></td>
+    <td><a class="link" href="${esc(linkOk(it.linkPncp))}" target="_blank" rel="noopener">Ver no PNCP</a>${iguais > 1 ? `<br><button class="link" type="button" data-cmp="${it.id}">Comparar entre atas</button>` : ''}</td></tr>`;
+}
+const tabela = (l, nome) => `<div class="tabela" tabindex="0" role="region" aria-label="${esc(nome)}"><table><thead><tr>
+  <th>Descrição</th><th class="num">Qtd. registrada</th><th class="num">Valor unitário</th><th>Vigência</th><th>Ata</th><th>Fornecedor</th><th>Ações</th>
+  </tr></thead><tbody>${l.map(linha).join('')}</tbody></table></div>`;
+
+function mostrar() {
+  const v = visiveis(), ocultos = achados.length - v.length;
+  $('bVenc').hidden = !achados.some((i) => i.dias < 0);
+  $('bVenc').textContent = comVencidos ? 'Ocultar vencidos' : 'Mostrar vencidos recentes';
+  $('bVenc').setAttribute('aria-pressed', comVencidos);
+  $('bCsv').hidden = !v.length;
+  $('contador').innerHTML = `<strong>${num(v.length)}</strong> ${v.length === 1 ? 'item encontrado' : 'itens encontrados'}${ocultos ? ` · ${num(ocultos)} de atas vencidas` : ''}`;
+  $('res').innerHTML = v.length ? tabela(v.slice(0, limite), 'Resultados') + (v.length > limite ? `<button class="btn sec mais" type="button" data-mais>Mostrar mais (${num(v.length - limite)})</button>` : '')
+    : `<div class="estado"><h3>${!ITENS.length ? 'Nenhuma ata com item para este câmpus' : ocultos ? 'Só há itens de atas vencidas nesta busca' : 'Nenhum item encontrado'}</h3>${ITENS.length ? '<p>Tente um termo mais curto ou limpe os filtros.</p>' : ''}</div>`;
+}
+
+function comparar(id) {
+  const b = ITENS[id], l = ITENS.filter((i) => i.codItem === b.codItem).sort(ORDENS.venc);
+  const precos = l.filter((i) => i.dias >= 0 && i.valorUnitario).map((i) => i.valorUnitario), menor = Math.min(...precos);
+  $('cmpSub').textContent = `${b.descricao.slice(0, 160)} · código ${b.codItem}`;
+  $('cmpCorpo').innerHTML = `<div class="tabela"><table><thead><tr><th>Ata</th><th>Fornecedor</th><th class="num">Valor unitário</th><th class="num">Qtd. registrada</th><th>Vigência</th></tr></thead><tbody>${l.map((i) =>
+    `<tr class="${classe(i.dias)}"><td data-r="Ata">${esc(i.ata)} (${esc(i.gerenciadora)})</td><td data-r="Fornecedor">${esc(i.fornecedor)}</td><td data-r="Valor unitário" class="num ${i.dias >= 0 && i.valorUnitario === menor ? 'melhor' : ''}">${moeda(i.valorUnitario)}${i.dias >= 0 && i.valorUnitario === menor ? ' (menor)' : ''}</td><td data-r="Qtd. registrada" class="num">${num(i.qtdRegistrada)}${i.cotas ? `<span class="cotas">${cotas(i).map(esc).join('<br>')}</span>` : ''}${duvida(i) ? ` <span class="cod">${duvida(i)}</span>` : ''}</td><td data-r="Vigência">${data(i.vigenciaFim)} <span class="tag">${situacao(i.dias)}</span></td></tr>`).join('')}</tbody></table></div>
+    <p class="nota">O mesmo código pode ter descrições, marcas e unidades diferentes. Confira na ata.</p>`;
+  $('cmp').showModal();
+}
+
+function lote() {
+  const ls = $('lote').value.split('\n').map((s) => s.trim()).filter(Boolean);
+  if (!ls.length) { $('resLote').innerHTML = '<p>Cole ao menos uma linha.</p>'; return; }
+  const vig = ITENS.filter((i) => i.dias >= 0);
+  $('resLote').innerHTML = ls.map((txt) => {
+    const cod = (txt.match(/\b\d{4,7}\b/) || [])[0], ps = norm(txt).replace(/\b\d{4,7}\b/g, '').split(/\s+/).filter((p) => p.length > 2);
+    const exatos = cod ? vig.filter((i) => i.codItem === cod) : [];
+    const outros = ps.length ? vig.filter((i) => !exatos.includes(i)).map((i) => [ps.filter((p) => casa(p, i)).length / ps.length, i])
+      .filter(([s]) => s >= 0.6).sort((a, b) => b[0] - a[0] || a[1].dias - b[1].dias).map(([, i]) => i) : [];
+    const l = exatos.concat(outros);
+    return `<h3 class="grupo">${esc(txt)} — ${l.length ? `${num(l.length)} encontrado${l.length > 1 ? 's' : ''}${l.length > 5 ? ', mostrando 5' : ''}` : 'nada encontrado'}</h3>${l.length ? tabela(l.slice(0, 5), txt) : ''}`;
+  }).join('');
+}
+
+function csv() {
+  // Aspas em tudo; texto que começa com = + - @ ganha apóstrofo para o Excel não executar como fórmula.
+  const c = (v) => '"' + String(v ?? '').replace(/^([=+\-@\t\r])/, "'$1").replace(/"/g, '""') + '"';
+  const l = [['Item', 'Código', 'Descrição', 'Qtd. registrada (não é saldo)', 'Atenção', 'Valor unitário', 'Ata', 'Gerenciadora', 'Pregão', 'Início', 'Fim', 'Fornecedor', 'CNPJ', 'Link PNCP', ...(campusAtual === 'todos' ? ['Cota de cada câmpus'] : [])]];
+  for (const i of visiveis()) l.push([i.numeroItem, i.codItem, i.descricao, String(i.qtdRegistrada).replace('.', ','), duvida(i), String(i.valorUnitario ?? '').replace('.', ','), i.ata, i.gerenciadora, i.compra, data(i.vigenciaInicio), data(i.vigenciaFim), i.fornecedor, i.cnpj, linkOk(i.linkPncp), ...(i.cotas ? [cotas(i).join(' | ')] : [])]);
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['\ufeff' + l.map((x) => x.map(c).join(';')).join('\r\n')], { type: 'text/csv;charset=utf-8' }));
+  a.download = `atas-${campusAtual}.csv`; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+const opcoes = (id, l) => { $(id).innerHTML = '<option value="">Todos</option>' + [...new Set(l)].filter(Boolean).sort((a, b) => a.localeCompare(b, 'pt-BR')).map((v) => `<option>${esc(v)}</option>`).join(''); };
+async function json(u) { const r = await fetch(u, { cache: 'no-cache' }); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }
+
+async function iniciar() {
+  const q = new URLSearchParams(location.search), campi = await json('dados/campi.json'), c = campi.find((x) => x.sigla === (q.get('campus') || '').toLowerCase());
+  NOMES = Object.fromEntries(campi.map((x) => [x.sigla, x.nome.split(' (')[0]]));
+  if (!c) {
+    $('listaCampi').innerHTML = campi.map((x) => `<li${x.sigla === 'todos' ? ' class="todos"' : ''}><a href="?campus=${esc(x.sigla)}">${esc(x.nome)}<small>${num(x.itens)} itens</small></a></li>`).join('');
+    $('vCarregando').hidden = true; $('vEscolha').hidden = false; return;
+  }
+  const d = await json(`dados/${c.sigla}.json`), h = new Date(), hoje = Date.UTC(h.getFullYear(), h.getMonth(), h.getDate());
+  campusAtual = c.sigla;
+  ITENS = d.itens.map((it, id) => {
+    const alvo = norm([it.descricao, it.pdm, it.codItem, it.fornecedor, it.cnpj, it.compra].join(' '));
+    return { ...it, id, descricao: it.descricao || it.pdm || 'Sem descrição', alvo, palavras: alvo.split(/[^a-z0-9]+/), dias: Math.round((Date.parse(it.vigenciaFim) - hoje) / 864e5) };
+  });
+  const vig = ITENS.filter((i) => i.dias >= 0);
+  document.title = `Atas de Registro de Preços — IFSul ${c.nome}`;
+  $('titulo').textContent = `Consulta de Atas de Registro de Preços · ${c.nome}`;
+  $('campus').innerHTML = campi.map((x) => `<option value="${esc(x.sigla)}"${x === c ? ' selected' : ''}>${esc(x.nome)}</option>`).join('');
+  $('nVence').textContent = num(vig.filter((i) => i.dias <= 30).length);
+  $('nItens').textContent = num(vig.length);
+  $('nAtas').textContent = num(new Set(vig.map((i) => i.gerenciadora + i.ata)).size);
+  $('base').textContent = `Dados de ${new Date(d.geradoEm).toLocaleDateString('pt-BR')}. ` +
+    [d.pendentes && ` ${d.pendentes > 1 ? `Faltam ${num(d.pendentes)} itens` : 'Falta 1 item'} que a API do governo ainda não respondeu; algum pode ser desta lista.`,
+      d.duvidaFora && ` Em ${num(d.duvidaFora)} itens fora desta lista a soma da ata não fecha; pode faltar uma cota daqui.`,
+      d.atasIncompletas?.length && ` Atas incompletas na API: ${d.atasIncompletas.join(', ')}.`,
+      d.semPncp && ` ${num(d.semPncp)} atas ficaram sem conferência de renovação no PNCP.`].filter(Boolean).join('');
+  opcoes('fPdm', ITENS.map((i) => i.pdm)); opcoes('fForn', ITENS.map((i) => i.fornecedor));
+  if (q.get('ata')) { $('modo').value = 'ata'; $('termo').value = q.get('ata'); }
+  $('vCarregando').hidden = true; $('vConsulta').hidden = false;
+  buscar();
+}
+
+function limpar() { $('fBusca').reset(); comVencidos = false; buscar(); }
+$('fBusca').onsubmit = (e) => { e.preventDefault(); buscar(); };
+for (const id of ['ordem', 'fVenc', 'fPdm', 'fForn']) $(id).onchange = buscar;
+$('limpar').onclick = limpar;
+$('cTodos').onclick = () => { limpar(); $('tRes').scrollIntoView(); };
+$('cVence').onclick = () => { limpar(); $('fVenc').value = '30'; $('filtros').open = true; buscar(); $('tRes').scrollIntoView(); };
+$('bVenc').onclick = () => { comVencidos = !comVencidos; mostrar(); };
+$('bCsv').onclick = csv; $('bLote').onclick = lote;
+$('campus').onchange = (e) => { location.search = '?campus=' + e.target.value; };
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-cmp]'); if (b) comparar(+b.dataset.cmp);
+  if (e.target.closest('[data-mais]')) { limite += LOTE_TELA; mostrar(); }
+});
+iniciar().catch((e) => {
+  $('vCarregando').hidden = true; $('vErro').hidden = false;
+  $('vErro').innerHTML = `<h3>Não foi possível carregar os dados</h3><p>Tente de novo em alguns instantes.</p><p class="cod">${esc(e.message)}</p>`;
+});
+</script>
+</body>
+</html>

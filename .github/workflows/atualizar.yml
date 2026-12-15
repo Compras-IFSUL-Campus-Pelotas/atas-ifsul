@@ -1,0 +1,32 @@
+name: Atualizar dados
+on:
+  schedule:
+    - cron: '17 6 * * *' # todo dia às 3h17 de Brasília
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: atualizar
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v7
+      - run: node robo/teste.js
+      # Se a API falhar, o robô sai com erro sem gravar os dados: o site fica com os do dia anterior.
+      - run: node robo/atualizar.js 270
+      - name: Guardar e publicar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dados cache
+          git diff --cached --quiet && exit 0
+          git commit -m "dados de $(TZ=America/Sao_Paulo date +%d/%m/%Y)"
+          git pull --rebase
+          git push
+          # Envio feito pelo próprio Actions não publica a página sozinho; é preciso pedir.
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"

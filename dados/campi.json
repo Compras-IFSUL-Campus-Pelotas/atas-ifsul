@@ -1,0 +1,67 @@
+[
+ {
+  "sigla": "todos",
+  "nome": "Todos os câmpus",
+  "itens": 1258
+ },
+ {
+  "sigla": "visconde",
+  "nome": "Visconde da Graça (CaVG)",
+  "itens": 618
+ },
+ {
+  "sigla": "reitoria",
+  "nome": "Reitoria (inclui Jaguarão e Novo Hamburgo)",
+  "itens": 769
+ },
+ {
+  "sigla": "sapucaia",
+  "nome": "Sapucaia do Sul",
+  "itens": 638
+ },
+ {
+  "sigla": "charqueadas",
+  "nome": "Charqueadas",
+  "itens": 413
+ },
+ {
+  "sigla": "passofundo",
+  "nome": "Passo Fundo",
+  "itens": 508
+ },
+ {
+  "sigla": "camaqua",
+  "nome": "Camaquã",
+  "itens": 608
+ },
+ {
+  "sigla": "bage",
+  "nome": "Bagé",
+  "itens": 648
+ },
+ {
+  "sigla": "venancio",
+  "nome": "Venâncio Aires",
+  "itens": 468
+ },
+ {
+  "sigla": "livramento",
+  "nome": "Santana do Livramento",
+  "itens": 399
+ },
+ {
+  "sigla": "gravatai",
+  "nome": "Gravataí",
+  "itens": 278
+ },
+ {
+  "sigla": "lajeado",
+  "nome": "Lajeado",
+  "itens": 710
+ },
+ {
+  "sigla": "sapiranga",
+  "nome": "Sapiranga",
+  "itens": 536
+ }
+]
