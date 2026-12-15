@@ -29,7 +29,7 @@ const CAMPI = [
 const TODOS = { sigla: 'todos', nome: 'Todos os câmpus', uasg: CAMPI.flatMap((c) => c.uasg) };
 const UASGS = new Set(TODOS.uasg);
 const DIAS_VENCIDA_OK = 90;       // mostra vencidas há até 90 dias, como o site de Pelotas
-const DIAS_RECONFERIR = 7;        // registrada pode mudar (remanejamento): reconfere depois disso
+const DIAS_RECONFERIR = 7;        // registrada pode mudar (remanejamento): reconfere 1/7 dos itens por noite
 const DIAS_VELHO = 14;           // não reconferido há mais que isto: a página avisa
 const QUEDA_MAXIMA = 0.3;        // itens de uma gerenciadora caíram mais que isto de uma rodada para outra: não grava
 const PAUSA_MS = 300;
@@ -191,6 +191,18 @@ function atasSumidas(antes, porAta, canceladas, corte) {
   return sumidas;
 }
 
+// O que buscar nesta rodada: os novos, a parte da noite (os mais antigos do cache, para a carga não
+// cair toda no mesmo dia) e, no fim, quem falhou na rodada anterior, para não travar os outros.
+function montarFila(itens, registrada, falhou, hoje) {
+  const em = (i) => registrada[i.chave]?.em;
+  const bons = itens.filter((i) => !falhou.has(i.chave));
+  return [
+    ...bons.filter((i) => !em(i)).sort((a, b) => b.inicio.localeCompare(a.inicio)),
+    ...bons.filter((i) => em(i) && em(i) < hoje).sort((a, b) => em(a).localeCompare(em(b))).slice(0, Math.ceil(itens.length / DIAS_RECONFERIR)),
+    ...[...falhou].map((k) => itens.find((i) => i.chave === k)).filter((i) => i && !(em(i) >= hoje)),
+  ];
+}
+
 // Monta os arquivos da página a partir do cache. Não faz nenhuma consulta.
 function montarCampi(itens, registrada, geradoEm, avisos = {}) {
   const velho = (r) => (new Date(geradoEm) - new Date(r.em)) / DIA > DIAS_VELHO;
@@ -294,11 +306,10 @@ async function main() {
   if (menos.length) console.log('  menos itens que o anunciado: ' + menos.map((a) => `${a.chave} (${porAta[a.chave]} de ${a.itens})`).join(' '));
 
   // 4) Registrada: primeiro o que nunca foi buscado (atas mais novas antes), depois o mais antigo do cache.
-  const vencido = (r) => (hoje - new Date(r.em)) / DIA >= DIAS_RECONFERIR;
-  const falhou = new Set(resumo.falhas || []); // quem falhou na rodada anterior vai para o fim, para não travar os outros
-  const ordem = itens.filter((i) => !registrada[i.chave]).sort((a, b) => b.inicio.localeCompare(a.inicio))
-    .concat(itens.filter((i) => registrada[i.chave] && vencido(registrada[i.chave])).sort((a, b) => registrada[a.chave].em.localeCompare(registrada[b.chave].em)));
-  const fila = [...ordem.filter((i) => !falhou.has(i.chave)), ...ordem.filter((i) => falhou.has(i.chave))];
+  const falhou = new Set(resumo.falhas || []);
+  const fila = montarFila(itens, registrada, falhou, iso(hoje));
+  // Quem falha de novo vai para o fim da lista: senão 15 itens ruins travariam os de trás toda noite.
+  const anotarFalha = (k) => { falhou.delete(k); falhou.add(k); };
   console.log(`Fila: ${fila.length} itens`);
   const usados = new Set(itens.filter((i) => i.numeroItem).map((i) => `${i.ataChave}|${i.numeroItem}`));
   const itensPncp = {};
@@ -324,8 +335,8 @@ async function main() {
           ...((r.numeroItem || antes?.numeroItem) && { numeroItem: r.numeroItem || antes.numeroItem, descricao: r.descricao || antes.descricao }),
         };
         feitos++;
-      } else { falhas++; falhou.add(it.chave); console.warn(`  sem dados: ${it.chave}`); }
-    } catch (e) { falhas++; falhou.add(it.chave); if (!e.permanente) seguidas++; console.warn(`  falhou: ${it.chave} — ${e.message}`); }
+      } else { falhas++; anotarFalha(it.chave); console.warn(`  sem dados: ${it.chave}`); }
+    } catch (e) { falhas++; anotarFalha(it.chave); if (!e.permanente) seguidas++; console.warn(`  falhou: ${it.chave} — ${e.message}`); }
     if ((feitos + falhas) % 50 === 0) { gravar(arqReg, registrada); console.log(`  ${feitos + falhas}/${fila.length} (${falhas} sem resposta)`); }
   }
   // Tira do cache o que saiu das atas há mais de 30 dias, para o arquivo não crescer para sempre.
@@ -348,5 +359,5 @@ async function main() {
   console.log(`Pendentes (sem resposta da API): ${campi[0].pendentes} de ${itens.length}`);
 }
 
-module.exports = { janelas, buscarRegistrada, descobrirNumero, montarCampi, listarPeriodo, atasSumidas, corrigirPeloPncp, getJson };
+module.exports = { janelas, buscarRegistrada, descobrirNumero, montarCampi, listarPeriodo, atasSumidas, montarFila, corrigirPeloPncp, getJson };
 if (require.main === module) main().catch((e) => { console.error('ERRO:', e.message); process.exit(1); });

@@ -1,6 +1,6 @@
 // Testes sem internet: node robo/teste.js
 const assert = require('assert');
-const { janelas, buscarRegistrada, descobrirNumero, montarCampi, listarPeriodo, atasSumidas, corrigirPeloPncp, getJson } = require('./atualizar.js');
+const { janelas, buscarRegistrada, descobrirNumero, montarCampi, listarPeriodo, atasSumidas, montarFila, corrigirPeloPncp, getJson } = require('./atualizar.js');
 let respostas = [];
 global.fetch = async () => {
   const r = respostas.shift();
@@ -66,6 +66,19 @@ const item = { chave: 'k', ger: '158467', ata: '1/2026', ataChave: '158467|1/202
   await assert.rejects(getJson('x'), (e) => e.permanente === true);
   respostas = [{ status: 500 }];
   await assert.rejects(getJson('x', 1), (e) => e.permanente === false);
+
+  // Fila: 1/7 por noite, os mais antigos primeiro; em 7 noites passa por todos; novo entra antes; falha vai para o fim.
+  const its = Array.from({ length: 70 }, (_, n) => ({ chave: 'i' + n, inicio: '2026-01-01' }));
+  const reg = Object.fromEntries(its.map((i) => [i.chave, { em: '2026-12-15' }]));
+  assert.strictEqual(montarFila(its, reg, new Set(), '2026-12-15').length, 0); // rodar 2x no dia não repete
+  for (let d = 16; d <= 22; d++) {
+    const f = montarFila(its, reg, new Set(), `2026-12-${d}`);
+    assert.strictEqual(f.length, 10);
+    for (const i of f) { assert.strictEqual(reg[i.chave].em, '2026-12-15'); reg[i.chave].em = `2026-12-${d}`; }
+  }
+  const fila = montarFila([...its, { chave: 'novo', inicio: '2026-12-20' }], reg, new Set(['i0']), '2026-12-23').map((i) => i.chave);
+  assert.deepStrictEqual(montarFila(its, reg, new Set(['i9', 'i2']), '2026-12-23').slice(-2).map((i) => i.chave), ['i9', 'i2']); // na ordem em que falharam
+  assert.strictEqual(fila[0], 'novo'); assert.strictEqual(fila.at(-1), 'i0'); assert.strictEqual(new Set(fila).size, fila.length);
 
   // PNCP: defeito de uma ata (404) não conta como PNCP fora do ar; conferência velha não vale como conferida.
   const hj = new Date('2026-12-15T00:00:00Z'), ata = () => ({ chave: 'a', numero: '1', fim: '2026-12-01', link: 'https://pncp.gov.br/app/atas/1/2026/1/1' });
