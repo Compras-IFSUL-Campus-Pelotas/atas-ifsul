@@ -2,71 +2,71 @@
  {
   "sigla": "todos",
   "nome": "Todos os câmpus",
-  "itens": 1357
+  "itens": 1617
  },
  {
   "sigla": "pelotas",
   "nome": "Câmpus Pelotas",
-  "itens": 903
+  "itens": 1163
  },
  {
   "sigla": "visconde",
   "nome": "Visconde da Graça (CaVG)",
-  "itens": 618
+  "itens": 692
  },
  {
   "sigla": "reitoria",
   "nome": "Reitoria (inclui Jaguarão e Novo Hamburgo)",
-  "itens": 769
+  "itens": 941
  },
  {
   "sigla": "sapucaia",
   "nome": "Sapucaia do Sul",
-  "itens": 638
+  "itens": 748
  },
  {
   "sigla": "charqueadas",
   "nome": "Charqueadas",
-  "itens": 413
+  "itens": 595
  },
  {
   "sigla": "passofundo",
   "nome": "Passo Fundo",
-  "itens": 508
+  "itens": 583
  },
  {
   "sigla": "camaqua",
   "nome": "Camaquã",
-  "itens": 608
+  "itens": 753
  },
  {
   "sigla": "bage",
   "nome": "Bagé",
-  "itens": 648
+  "itens": 743
  },
  {
   "sigla": "venancio",
   "nome": "Venâncio Aires",
-  "itens": 468
+  "itens": 568
  },
  {
   "sigla": "livramento",
   "nome": "Santana do Livramento",
-  "itens": 399
+  "itens": 441
  },
  {
   "sigla": "gravatai",
   "nome": "Gravataí",
-  "itens": 278
+  "itens": 374
  },
  {
   "sigla": "lajeado",
   "nome": "Lajeado",
-  "itens": 710
+  "itens": 911
  },
  {
   "sigla": "sapiranga",
   "nome": "Sapiranga",
-  "itens": 536
+  "itens": 644
  }
 ]
